@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,15 +8,22 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="manifest" href="manifest.json">
   <title>SimpleClock</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       width: 100%;
       height: 100%;
       margin: 0;
       overflow: hidden;
-      background: #000;
+      background: #000000;
     }
 
     body {
@@ -28,43 +34,73 @@
 
     #clock {
       position: absolute;
-      color: #d0d0d0;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: min(18vw, 18vh, 120px);
+      left: 50%;
+      top: 50%;
+      display: flex;
+      align-items: baseline;
+      color: #B0B0B0;
+      font-family: "Roboto", sans-serif;
       font-weight: 300;
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transform: translate(-50%, -50%);
       transition: transform 2s ease-in-out;
+    }
+
+    #main-time {
+      font-size: min(22vw, 34vh, 180px);
+      line-height: 1;
+    }
+
+    #seconds {
+      font-size: min(8vw, 11vh, 58px);
+      line-height: 1;
+      margin-left: 0.08em;
+      transform: translateY(0.18em);
     }
   </style>
 </head>
+
 <body>
-  <div id="clock">00:00:00</div>
+  <div id="clock">
+    <span id="main-time">00:00</span>
+    <span id="seconds">00</span>
+  </div>
 
   <script>
     const clock = document.getElementById("clock");
+    const mainTime = document.getElementById("main-time");
+    const seconds = document.getElementById("seconds");
 
     function updateTime() {
       const now = new Date();
-      clock.textContent =
+
+      mainTime.textContent =
         String(now.getHours()).padStart(2, "0") + ":" +
-        String(now.getMinutes()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      seconds.textContent =
         String(now.getSeconds()).padStart(2, "0");
     }
 
     function moveClock() {
       const maxX = Math.min(30, window.innerWidth * 0.08);
       const maxY = Math.min(30, window.innerHeight * 0.08);
+
       const x = (Math.random() * 2 - 1) * maxX;
       const y = (Math.random() * 2 - 1) * maxY;
+
       clock.style.transform =
         `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
     }
 
     updateTime();
     moveClock();
+
     setInterval(updateTime, 1000);
     setInterval(moveClock, 60000);
+
+    window.addEventListener("resize", moveClock);
   </script>
 </body>
 </html>
